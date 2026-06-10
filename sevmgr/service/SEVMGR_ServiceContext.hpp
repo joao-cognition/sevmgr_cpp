@@ -49,7 +49,7 @@ namespace SEVMGR {
      * Get the STDAIR service handler.
      */
     stdair::STDAIR_Service& getSTDAIR_Service() const {
-      assert (_stdairService != NULL);
+      assert (_stdairService != nullptr);
       return *_stdairService;
     }
 
@@ -107,11 +107,13 @@ namespace SEVMGR {
      */
     SEVMGR_ServiceContext (const SEVMGR_ServiceContext&);
 
+  public:
     /**
      * Destructor.
      */
     ~SEVMGR_ServiceContext();
 
+  private:
     /**
      * Clear the context (cabin capacity, bucket holder).
      */

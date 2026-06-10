@@ -29,20 +29,13 @@
 namespace SEVMGR {
 
   // //////////////////////////////////////////////////////////////////////
-  SEVMGR_Service::SEVMGR_Service() : _sevmgrServiceContext (NULL) {
-    assert (false);
-  }
-
-  // //////////////////////////////////////////////////////////////////////
-  SEVMGR_Service::SEVMGR_Service (const SEVMGR_Service& iService) 
-    : _sevmgrServiceContext (NULL) {
+  SEVMGR_Service::SEVMGR_Service() {
     assert (false);
   }
 
   // //////////////////////////////////////////////////////////////////////
   SEVMGR_Service::SEVMGR_Service (const stdair::BasLogParams& iLogParams,
-                                  const stdair::BasDBParams& iDBParams)
-    : _sevmgrServiceContext (NULL) {
+                                  const stdair::BasDBParams& iDBParams) {
     
     // Initialise the STDAIR service handler
     stdair::STDAIR_ServicePtr_T lSTDAIR_Service_ptr =
@@ -61,8 +54,7 @@ namespace SEVMGR {
   }
 
   // //////////////////////////////////////////////////////////////////////
-  SEVMGR_Service::SEVMGR_Service (const stdair::BasLogParams& iLogParams)
-    : _sevmgrServiceContext (NULL) {
+  SEVMGR_Service::SEVMGR_Service (const stdair::BasLogParams& iLogParams) {
     
     // Initialise the STDAIR service handler
     stdair::STDAIR_ServicePtr_T lSTDAIR_Service_ptr =
@@ -82,8 +74,7 @@ namespace SEVMGR {
 
   // ////////////////////////////////////////////////////////////////////
   SEVMGR_Service::
-  SEVMGR_Service (stdair::STDAIR_ServicePtr_T ioSTDAIR_Service_ptr)
-    : _sevmgrServiceContext (NULL) {
+  SEVMGR_Service (stdair::STDAIR_ServicePtr_T ioSTDAIR_Service_ptr) {
 
     // Initialise the service context
     initServiceContext();
@@ -105,17 +96,18 @@ namespace SEVMGR {
 
   // ////////////////////////////////////////////////////////////////////
   void SEVMGR_Service::finalise() {
-    assert (_sevmgrServiceContext != NULL);
+    assert (_sevmgrServiceContext != nullptr);
     // Reset the (Boost.)Smart pointer pointing on the STDAIR_Service object.
     _sevmgrServiceContext->reset();
+
+    // Release the service context
+    _sevmgrServiceContext.reset();
   }
 
   // //////////////////////////////////////////////////////////////////////
   void SEVMGR_Service::initServiceContext() {
     // Initialise the service context
-    SEVMGR_ServiceContext& lSEVMGR_ServiceContext = 
-      FacSEVMGRServiceContext::instance().create();
-    _sevmgrServiceContext = &lSEVMGR_ServiceContext;
+    _sevmgrServiceContext.reset (new SEVMGR_ServiceContext());
   }
 
   // ////////////////////////////////////////////////////////////////////
@@ -123,7 +115,7 @@ namespace SEVMGR {
   addStdAirService (stdair::STDAIR_ServicePtr_T ioSTDAIR_Service_ptr,
                     const bool iOwnStdairService) {
     // Retrieve the SEvMgr service context
-    assert (_sevmgrServiceContext != NULL);
+    assert (_sevmgrServiceContext != nullptr);
     SEVMGR_ServiceContext& lSEVMGR_ServiceContext =
       *_sevmgrServiceContext;
 
@@ -144,7 +136,7 @@ namespace SEVMGR {
      */
     stdair::STDAIR_ServicePtr_T lSTDAIR_Service_ptr = 
       boost::make_shared<stdair::STDAIR_Service> (iLogParams, iDBParams);
-    assert (lSTDAIR_Service_ptr != NULL);
+    assert (lSTDAIR_Service_ptr != nullptr);
 
     return lSTDAIR_Service_ptr;
   }
@@ -160,7 +152,7 @@ namespace SEVMGR {
      */
     stdair::STDAIR_ServicePtr_T lSTDAIR_Service_ptr = 
       boost::make_shared<stdair::STDAIR_Service> (iLogParams);
-    assert (lSTDAIR_Service_ptr != NULL);
+    assert (lSTDAIR_Service_ptr != nullptr);
 
     return lSTDAIR_Service_ptr;
   }
@@ -175,11 +167,11 @@ namespace SEVMGR {
   void SEVMGR_Service::buildSampleQueue() {
 
     // Retrieve the SEvMgr service context
-    if (_sevmgrServiceContext == NULL) {
+    if (_sevmgrServiceContext == nullptr) {
       throw stdair::NonInitialisedServiceException ("The SEvMgr service has "
                                                     "not been initialised");
     }
-    assert (_sevmgrServiceContext != NULL);   
+    assert (_sevmgrServiceContext != nullptr);   
 
     SEVMGR_ServiceContext& lSEVMGR_ServiceContext = *_sevmgrServiceContext; 
 
@@ -200,11 +192,11 @@ namespace SEVMGR {
   buildSampleBookingRequest(const bool isForCRS) {
 
     // Retrieve the SEvMgr service context
-    if (_sevmgrServiceContext == NULL) {
+    if (_sevmgrServiceContext == nullptr) {
       throw stdair::NonInitialisedServiceException ("The SEvMgr service has "
                                                     "not been initialised");
     }
-    assert (_sevmgrServiceContext != NULL);
+    assert (_sevmgrServiceContext != nullptr);
     
     SEVMGR_ServiceContext& lSEVMGR_ServiceContext = *_sevmgrServiceContext; 
 
@@ -224,11 +216,11 @@ namespace SEVMGR {
   std::string SEVMGR_Service::describeKey() const {
 
     // Retrieve the SEvMgr service context
-    if (_sevmgrServiceContext == NULL) {
+    if (_sevmgrServiceContext == nullptr) {
       throw stdair::NonInitialisedServiceException ("The SEvMgr service has "
                                                     "not been initialised");
     }
-    assert (_sevmgrServiceContext != NULL);
+    assert (_sevmgrServiceContext != nullptr);
 
     SEVMGR_ServiceContext& lSEVMGR_ServiceContext = *_sevmgrServiceContext;  
 
@@ -243,11 +235,11 @@ namespace SEVMGR {
   std::string SEVMGR_Service::list () const {
 
     // Retrieve the SEvMgr service context
-    if (_sevmgrServiceContext == NULL) {
+    if (_sevmgrServiceContext == nullptr) {
       throw stdair::NonInitialisedServiceException ("The SEvMgr service has "
                                                     "not been initialised");
     }
-    assert (_sevmgrServiceContext != NULL);
+    assert (_sevmgrServiceContext != nullptr);
 
     SEVMGR_ServiceContext& lSEVMGR_ServiceContext = *_sevmgrServiceContext;  
 
@@ -263,11 +255,11 @@ namespace SEVMGR {
   list (const stdair::EventType::EN_EventType& iEventType) const {
 
     // Retrieve the SEvMgr service context
-    if (_sevmgrServiceContext == NULL) {
+    if (_sevmgrServiceContext == nullptr) {
       throw stdair::NonInitialisedServiceException ("The SEvMgr service has "
                                                     "not been initialised");
     }
-    assert (_sevmgrServiceContext != NULL);
+    assert (_sevmgrServiceContext != nullptr);
 
     SEVMGR_ServiceContext& lSEVMGR_ServiceContext = *_sevmgrServiceContext;  
 
@@ -344,11 +336,11 @@ namespace SEVMGR {
     std::ostringstream oStr;  
 
     // Retrieve the SEvMgr service context
-    if (_sevmgrServiceContext == NULL) {
+    if (_sevmgrServiceContext == nullptr) {
       throw stdair::NonInitialisedServiceException ("The SEvMgr service "
                                                     "has not been initialised");
     }
-    assert (_sevmgrServiceContext != NULL);
+    assert (_sevmgrServiceContext != nullptr);
 
     SEVMGR_ServiceContext& lSEVMGR_ServiceContext = *_sevmgrServiceContext;   
 
@@ -374,11 +366,11 @@ namespace SEVMGR {
     std::ostringstream oStr;  
 
     // Retrieve the SEvMgr service context
-    if (_sevmgrServiceContext == NULL) {
+    if (_sevmgrServiceContext == nullptr) {
       throw stdair::NonInitialisedServiceException ("The SEvMgr service "
                                                     "has not been initialised");
     }
-    assert (_sevmgrServiceContext != NULL);
+    assert (_sevmgrServiceContext != nullptr);
 
     SEVMGR_ServiceContext& lSEVMGR_ServiceContext = *_sevmgrServiceContext; 
 
@@ -398,11 +390,11 @@ namespace SEVMGR {
   popEvent (stdair::EventStruct& iEventStruct) const {
 
     // Retrieve the SEvMgr service context
-    if (_sevmgrServiceContext == NULL) {
+    if (_sevmgrServiceContext == nullptr) {
       throw stdair::NonInitialisedServiceException ("The SEvMgr service "
                                                     "has not been initialised");
     }
-    assert (_sevmgrServiceContext != NULL);
+    assert (_sevmgrServiceContext != nullptr);
     SEVMGR_ServiceContext& lSEVMGR_ServiceContext = *_sevmgrServiceContext;
 
     // Retrieve the event queue object instance
@@ -417,11 +409,11 @@ namespace SEVMGR {
   run (stdair::EventStruct& iEventStruct) const {
 
     // Retrieve the SEvMgr service context
-    if (_sevmgrServiceContext == NULL) {
+    if (_sevmgrServiceContext == nullptr) {
       throw stdair::NonInitialisedServiceException ("The SEvMgr service "
                                                     "has not been initialised");
     }
-    assert (_sevmgrServiceContext != NULL);
+    assert (_sevmgrServiceContext != nullptr);
     SEVMGR_ServiceContext& lSEVMGR_ServiceContext = *_sevmgrServiceContext;
 
     // Retrieve the event queue object instance
@@ -438,11 +430,11 @@ namespace SEVMGR {
           const stdair::DateTime_T& iEventDateTime) const {
 
     // Retrieve the SEvMgr service context
-    if (_sevmgrServiceContext == NULL) {
+    if (_sevmgrServiceContext == nullptr) {
       throw stdair::NonInitialisedServiceException ("The SEvMgr service "
                                                     "has not been initialised");
     }
-    assert (_sevmgrServiceContext != NULL);
+    assert (_sevmgrServiceContext != nullptr);
     SEVMGR_ServiceContext& lSEVMGR_ServiceContext = *_sevmgrServiceContext;
 
     // Retrieve the event queue object instance
@@ -459,11 +451,11 @@ namespace SEVMGR {
                 const stdair::Count_T& iEventCount) const {
 
     // Retrieve the SEvMgr service context
-    if (_sevmgrServiceContext == NULL) {
+    if (_sevmgrServiceContext == nullptr) {
       throw stdair::NonInitialisedServiceException ("The SEvMgr service "
                                                     "has not been initialised");
     }
-    assert (_sevmgrServiceContext != NULL);
+    assert (_sevmgrServiceContext != nullptr);
     SEVMGR_ServiceContext& lSEVMGR_ServiceContext = *_sevmgrServiceContext;
 
     // Retrieve the event queue object instance
@@ -479,11 +471,11 @@ namespace SEVMGR {
              const stdair::Count_T& iEventCount) const {
 
     // Retrieve the SEvMgr service context
-    if (_sevmgrServiceContext == NULL) {
+    if (_sevmgrServiceContext == nullptr) {
       throw stdair::NonInitialisedServiceException ("The SEvMgr service "
                                                     "has not been initialised");
     }
-    assert (_sevmgrServiceContext != NULL);
+    assert (_sevmgrServiceContext != nullptr);
     SEVMGR_ServiceContext& lSEVMGR_ServiceContext = *_sevmgrServiceContext;
 
     // Retrieve the event queue object instance
@@ -497,11 +489,11 @@ namespace SEVMGR {
   bool SEVMGR_Service::isQueueDone() const {
 
     // Retrieve the SEvMgr service context
-    if (_sevmgrServiceContext == NULL) {
+    if (_sevmgrServiceContext == nullptr) {
       throw stdair::NonInitialisedServiceException ("The SEvMgr service "
                                                     "has not been initialised");
     }
-    assert (_sevmgrServiceContext != NULL);
+    assert (_sevmgrServiceContext != nullptr);
     SEVMGR_ServiceContext& lSEVMGR_ServiceContext =
       *_sevmgrServiceContext;
 
@@ -519,11 +511,11 @@ namespace SEVMGR {
   bool SEVMGR_Service::hasProgressStatus(const stdair::EventType::EN_EventType& iEventType) const {
 
     // Retrieve the SEvMgr service context
-    if (_sevmgrServiceContext == NULL) {
+    if (_sevmgrServiceContext == nullptr) {
       throw stdair::NonInitialisedServiceException ("The SEvMgr service "
                                                     "has not been initialised");
     }
-    assert (_sevmgrServiceContext != NULL);
+    assert (_sevmgrServiceContext != nullptr);
     SEVMGR_ServiceContext& lSEVMGR_ServiceContext =
       *_sevmgrServiceContext;
 
@@ -542,11 +534,11 @@ namespace SEVMGR {
   const stdair::Count_T SEVMGR_Service::getQueueSize() const {
 
     // Retrieve the SEvMgr service context
-    if (_sevmgrServiceContext == NULL) {
+    if (_sevmgrServiceContext == nullptr) {
       throw stdair::NonInitialisedServiceException ("The SEvMgr service "
                                                     "has not been initialised");
     }
-    assert (_sevmgrServiceContext != NULL);
+    assert (_sevmgrServiceContext != nullptr);
     SEVMGR_ServiceContext& lSEVMGR_ServiceContext =
       *_sevmgrServiceContext;
 
@@ -561,11 +553,11 @@ namespace SEVMGR {
   void SEVMGR_Service::reset() const {
 
     // Retrieve the SEvMgr service context
-    if (_sevmgrServiceContext == NULL) {
+    if (_sevmgrServiceContext == nullptr) {
       throw stdair::NonInitialisedServiceException ("The SEvMgr service "
                                                     "has not been initialised");
     }
-    assert (_sevmgrServiceContext != NULL);
+    assert (_sevmgrServiceContext != nullptr);
     SEVMGR_ServiceContext& lSEVMGR_ServiceContext =
       *_sevmgrServiceContext;
 
@@ -580,11 +572,11 @@ namespace SEVMGR {
   EventQueue& SEVMGR_Service::getEventQueue() const {  
 
     // Retrieve the SEvMgr service context
-    if (_sevmgrServiceContext == NULL) {
+    if (_sevmgrServiceContext == nullptr) {
       throw stdair::NonInitialisedServiceException ("The SEvMgr service "
                                                     "has not been initialised");
     }
-    assert (_sevmgrServiceContext != NULL);  
+    assert (_sevmgrServiceContext != nullptr);  
 
     SEVMGR_ServiceContext& lSEVMGR_ServiceContext =
       *_sevmgrServiceContext;
@@ -596,11 +588,11 @@ namespace SEVMGR {
   void SEVMGR_Service::addEvent(stdair::EventStruct& iEventStruct) const {
 
     // Retrieve the SEvMgr service context
-    if (_sevmgrServiceContext == NULL) {
+    if (_sevmgrServiceContext == nullptr) {
       throw stdair::NonInitialisedServiceException ("The SEvMgr service "
                                                     "has not been initialised");
     }
-    assert (_sevmgrServiceContext != NULL);
+    assert (_sevmgrServiceContext != nullptr);
     SEVMGR_ServiceContext& lSEVMGR_ServiceContext =
       *_sevmgrServiceContext;
 
@@ -616,11 +608,11 @@ namespace SEVMGR {
   getExpectedTotalNumberOfEventsToBeGenerated() const {
 
     // Retrieve the SEvMgr service context
-    if (_sevmgrServiceContext == NULL) {
+    if (_sevmgrServiceContext == nullptr) {
       throw stdair::NonInitialisedServiceException ("The SEvMgr service "
                                                     "has not been initialised");
     }
-    assert (_sevmgrServiceContext != NULL);
+    assert (_sevmgrServiceContext != nullptr);
     SEVMGR_ServiceContext& lSEVMGR_ServiceContext =
       *_sevmgrServiceContext;
     
@@ -636,11 +628,11 @@ namespace SEVMGR {
   getExpectedTotalNumberOfEventsToBeGenerated(const stdair::EventType::EN_EventType& iEventType) const {
 
     // Retrieve the SEvMgr service context
-    if (_sevmgrServiceContext == NULL) {
+    if (_sevmgrServiceContext == nullptr) {
       throw stdair::NonInitialisedServiceException ("The SEvMgr service "
                                                     "has not been initialised");
     }
-    assert (_sevmgrServiceContext != NULL);
+    assert (_sevmgrServiceContext != nullptr);
     SEVMGR_ServiceContext& lSEVMGR_ServiceContext =
       *_sevmgrServiceContext;
     
@@ -657,11 +649,11 @@ namespace SEVMGR {
   getActualTotalNumberOfEventsToBeGenerated() const {
 
     // Retrieve the SEvMgr service context
-    if (_sevmgrServiceContext == NULL) {
+    if (_sevmgrServiceContext == nullptr) {
       throw stdair::NonInitialisedServiceException ("The SEvMgr service "
                                                     "has not been initialised");
     }
-    assert (_sevmgrServiceContext != NULL);
+    assert (_sevmgrServiceContext != nullptr);
     SEVMGR_ServiceContext& lSEVMGR_ServiceContext =
       *_sevmgrServiceContext;
     
@@ -678,11 +670,11 @@ namespace SEVMGR {
   getActualTotalNumberOfEventsToBeGenerated(const stdair::EventType::EN_EventType& iEventType) const {
 
     // Retrieve the SEvMgr service context
-    if (_sevmgrServiceContext == NULL) {
+    if (_sevmgrServiceContext == nullptr) {
       throw stdair::NonInitialisedServiceException ("The SEvMgr service "
                                                     "has not been initialised");
     }
-    assert (_sevmgrServiceContext != NULL);
+    assert (_sevmgrServiceContext != nullptr);
     SEVMGR_ServiceContext& lSEVMGR_ServiceContext =
       *_sevmgrServiceContext;
     
@@ -699,11 +691,11 @@ namespace SEVMGR {
   const stdair::STDAIR_Service& SEVMGR_Service::getSTDAIR_Service() const {
 
       // Retrieve the StdAir service context
-    if (_sevmgrServiceContext == NULL) {
+    if (_sevmgrServiceContext == nullptr) {
       throw stdair::NonInitialisedServiceException ("The SEvMgr service "
                                                     "has not been initialised");
     }
-    assert (_sevmgrServiceContext != NULL);
+    assert (_sevmgrServiceContext != nullptr);
     const stdair::STDAIR_Service& lSTDAIR_Service =
       _sevmgrServiceContext->getSTDAIR_Service();
 
@@ -715,11 +707,11 @@ namespace SEVMGR {
   const stdair::ProgressStatus& SEVMGR_Service::getStatus() const {  
 
     // Retrieve the SEvMgr service context
-    if (_sevmgrServiceContext == NULL) {
+    if (_sevmgrServiceContext == nullptr) {
       throw stdair::NonInitialisedServiceException ("The SEvMgr service "
                                                     "has not been initialised");
     }
-    assert (_sevmgrServiceContext != NULL);
+    assert (_sevmgrServiceContext != nullptr);
     SEVMGR_ServiceContext& lSEVMGR_ServiceContext =
       *_sevmgrServiceContext;
     
@@ -736,11 +728,11 @@ namespace SEVMGR {
   getStatus(const stdair::EventType::EN_EventType& iEventType) const {  
 
     // Retrieve the SEvMgr service context
-    if (_sevmgrServiceContext == NULL) {
+    if (_sevmgrServiceContext == nullptr) {
       throw stdair::NonInitialisedServiceException ("The SEvMgr service "
                                                     "has not been initialised");
     }
-    assert (_sevmgrServiceContext != NULL);
+    assert (_sevmgrServiceContext != nullptr);
     SEVMGR_ServiceContext& lSEVMGR_ServiceContext =
       *_sevmgrServiceContext;
     

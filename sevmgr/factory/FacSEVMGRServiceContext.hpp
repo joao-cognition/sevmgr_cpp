@@ -23,11 +23,11 @@ namespace SEVMGR {
         @return FacSEVMGRServiceContext& */
     static FacSEVMGRServiceContext& instance();
 
-    /** Destructor.
-        <br> The Destruction put the _instance to NULL
-        in order to be clean for the next
-        FacSEVMGRServiceContext::instance(). */
+    /** Destructor. */
     ~FacSEVMGRServiceContext();
+
+    /** Copy constructor (not to be used). */
+    FacSEVMGRServiceContext (const FacSEVMGRServiceContext&) = delete;
 
     /** Create a new SEVMGR_ServiceContext object.
         <br>This new object is added to the list of instantiated objects.
@@ -40,10 +40,6 @@ namespace SEVMGR {
         <br>This constructor is protected in order to ensure the singleton
         pattern.*/
     FacSEVMGRServiceContext () {}
-
-  private:
-    /** The unique instance.*/
-    static FacSEVMGRServiceContext* _instance;
   };
 
 }

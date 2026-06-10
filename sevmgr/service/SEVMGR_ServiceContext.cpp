@@ -17,7 +17,7 @@ namespace SEVMGR {
 
   // //////////////////////////////////////////////////////////////////////
   SEVMGR_ServiceContext::SEVMGR_ServiceContext() 
-    : _eventQueue (NULL) {
+    : _eventQueue (nullptr) {
     init();
   }
 
@@ -55,7 +55,7 @@ namespace SEVMGR {
     std::ostringstream oStr;
     oStr << "SEVMGR_ServiceContext -- Owns StdAir service: "
          << _ownStdairService;
-    if (_eventQueue != NULL) {
+    if (_eventQueue != nullptr) {
       oStr << " -- Queue: " << _eventQueue->toString();
     }
     return oStr.str();
@@ -86,7 +86,7 @@ namespace SEVMGR {
 
   // //////////////////////////////////////////////////////////////////////
   EventQueue& SEVMGR_ServiceContext::getEventQueue() const {
-    assert (_eventQueue != NULL);
+    assert (_eventQueue != nullptr);
     return *_eventQueue;
   }
 
