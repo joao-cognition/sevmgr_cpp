@@ -4,6 +4,8 @@
 // //////////////////////////////////////////////////////////////////////
 // Import section
 // //////////////////////////////////////////////////////////////////////
+// STL
+#include <memory>
 // StdAir
 #include <stdair/stdair_basic_types.hpp>
 #include <stdair/stdair_json.hpp>
@@ -428,9 +430,9 @@ namespace SEVMGR {
     SEVMGR_Service();
     
     /**
-     * Default copy constructor.
+     * Copy constructor (not to be used).
      */
-    SEVMGR_Service (const SEVMGR_Service&);
+    SEVMGR_Service (const SEVMGR_Service&) = delete;
 
     /**
      * Initialise the (SEVMGR) service context (i.e., the
@@ -502,7 +504,7 @@ namespace SEVMGR {
     /**
      * Sevmgr context.
      */
-    SEVMGR_ServiceContext* _sevmgrServiceContext;
+    std::unique_ptr<SEVMGR_ServiceContext> _sevmgrServiceContext;
   };
 
 }

@@ -26,18 +26,18 @@ namespace SEVMGR {
       std::ostringstream oStream;
 
       // Sanity check
-      if (_logOutputStream == NULL) {
+      if (_logOutputStream == nullptr) {
         oStream << "The log filepath is not valid." << std::endl;
         return oStream.str();
       }
-      assert (_logOutputStream != NULL);
+      assert (_logOutputStream != nullptr);
       
       try {
 
         // DEBUG
         *_logOutputStream << "Default service" << std::endl;
       
-        if (_sevmgrService == NULL) {
+        if (_sevmgrService == nullptr) {
           oStream << "The Sevmgr service has not been initialised, "
                   << "i.e., the init() method has not been called "
                   << "correctly on the PYEventQueueManager object. Please "
@@ -46,7 +46,7 @@ namespace SEVMGR {
           *_logOutputStream << oStream.str();
           return oStream.str();
         }
-        assert (_sevmgrService != NULL);
+        assert (_sevmgrService != nullptr);
         
         // Do the sevmgr
         _sevmgrService->buildSampleBom();
@@ -73,7 +73,7 @@ namespace SEVMGR {
 
   public:
     /** Default constructor. */
-    PYEventQueueManager() : _sevmgrService (NULL), _logOutputStream (NULL) {
+    PYEventQueueManager() : _sevmgrService (nullptr), _logOutputStream (nullptr) {
     }
     
     /** Default copy constructor. */
@@ -84,8 +84,8 @@ namespace SEVMGR {
 
     /** Default constructor. */
     ~PYEventQueueManager() {
-      _sevmgrService = NULL;
-      _logOutputStream = NULL;
+      _sevmgrService = nullptr;
+      _logOutputStream = nullptr;
     }
     
     /** Wrapper around the search use case. */
@@ -107,7 +107,7 @@ namespace SEVMGR {
         
         // Set the log parameters
         _logOutputStream = new std::ofstream;
-        assert (_logOutputStream != NULL);
+        assert (_logOutputStream != nullptr);
         
         // Open and clean the log outputfile
         _logOutputStream->open (iLogFilepath.c_str());

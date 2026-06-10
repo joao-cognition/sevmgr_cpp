@@ -16,21 +16,21 @@ namespace SEVMGR {
   
   // //////////////////////////////////////////////////////////////////////
   EventQueue::EventQueue()
-    : _key (DEFAULT_EVENT_QUEUE_ID), _parent (NULL),
+    : _key (DEFAULT_EVENT_QUEUE_ID), _parent (nullptr),
       _progressStatus (stdair::DEFAULT_PROGRESS_STATUS,
                        stdair::DEFAULT_PROGRESS_STATUS) {
   }
   
   // //////////////////////////////////////////////////////////////////////
   EventQueue::EventQueue (const Key_T& iKey)
-    : _key (iKey), _parent (NULL),
+    : _key (iKey), _parent (nullptr),
       _progressStatus (stdair::DEFAULT_PROGRESS_STATUS,
                        stdair::DEFAULT_PROGRESS_STATUS) {
   }
   
   // //////////////////////////////////////////////////////////////////////
   EventQueue::EventQueue (const EventQueue& iEventQueue)
-    : _key (DEFAULT_EVENT_QUEUE_ID), _parent (NULL),
+    : _key (DEFAULT_EVENT_QUEUE_ID), _parent (nullptr),
       _progressStatus (stdair::DEFAULT_PROGRESS_STATUS,
                        stdair::DEFAULT_PROGRESS_STATUS) {
     assert (false);
